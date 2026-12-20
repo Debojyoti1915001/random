@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7f1">
+  <meta name="description" content="A little birthday surprise for someone very special.">
+  <title>For You, Always ✿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #34242d;
+      --muted: #866f78;
+      --rose: #d96878;
+      --rose-dark: #b94d63;
+      --peach: #f9d6c6;
+      --cream: #fffaf6;
+      --paper: rgba(255, 255, 255, .76);
+      --line: rgba(128, 77, 89, .14);
+      --shadow: 0 24px 70px rgba(111, 58, 72, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      content: '';
+      background:
+        radial-gradient(ellipse at 9% 12%, rgba(251, 218, 204, .62), transparent 32%),
+        radial-gradient(ellipse at 94% 28%, rgba(240, 212, 228, .42), transparent 30%),
+        linear-gradient(160deg, #fffaf6 0%, #fff6f1 52%, #fff9f5 100%);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 25px 0;
+      font-size: .76rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-mark { color: var(--rose); font-size: 1.15rem; }
+    .top-note { letter-spacing: .1em; }
+
+    .hero {
+      min-height: 640px;
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      align-items: center;
+      gap: 50px;
+      padding: 50px 0 80px;
+    }
+    .eyebrow {
+      color: var(--rose-dark);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1, h2, p { margin-top: 0; }
+    h1 {
+      max-width: 610px;
+      margin: 18px 0;
+      font: 600 clamp(3.55rem, 7.8vw, 6.35rem)/.99 'Playfair Display', serif;
+      letter-spacing: -.055em;
+    }
+    h1 em { color: var(--rose); font-weight: 500; }
+    .hero-copy {
+      max-width: 450px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      font: 600 .85rem 'DM Sans', sans-serif;
+      box-shadow: 0 10px 24px rgba(52, 36, 45, .16);
+      transition: transform .2s, background .2s;
+      cursor: pointer;
+    }
+    .button:hover { background: var(--rose-dark); transform: translateY(-2px); }
+    .button.secondary { background: rgba(255,255,255,.62); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+    .button.secondary:hover { background: white; }
+    .portrait-wrap { position: relative; justify-self: center; width: min(100%, 455px); padding: 0 18px 20px 0; }
+    .portrait-wrap::before {
+      position: absolute;
+      inset: 23px -3px -3px 23px;
+      border: 1px solid rgba(185, 77, 99, .28);
+      border-radius: 46% 46% 8px 8px;
+      content: '';
+      transform: rotate(2deg);
+    }
+    .portrait {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 515px;
+      border: 8px solid rgba(255,255,255,.84);
+      border-radius: 46% 46% 8px 8px;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: var(--shadow);
+      background: #f2ded7;
+    }
+    .photo-tag {
+      position: absolute;
+      right: -14px;
+      bottom: 56px;
+      padding: 13px 18px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 14px;
+      background: rgba(255,250,246,.9);
+      box-shadow: 0 10px 28px rgba(80, 48, 57, .12);
+      font: italic 1rem 'Playfair Display', serif;
+      transform: rotate(-4deg);
+    }
+    .floating-heart { position: absolute; color: var(--rose); font-size: 2rem; animation: float 3.2s ease-in-out infinite; }
+    .heart-one { top: 16%; right: -15px; }
+    .heart-two { bottom: 12%; left: -20px; font-size: 1.35rem; animation-delay: .7s; }
+    @keyframes float { 50% { transform: translateY(-12px) rotate(9deg); } }
+
+    .countdown-section { padding: 70px 0 86px; text-align: center; }
+    .section-heading { margin: 12px 0 14px; font: 600 clamp(2.2rem, 5vw, 3.6rem)/1.1 'Playfair Display', serif; letter-spacing: -.035em; }
+    .section-copy { color: var(--muted); line-height: 1.7; }
+    .countdown-card {
+      width: min(760px, 100%);
+      margin: 32px auto 0;
+      padding: 30px 24px 25px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .time-unit { padding: 14px 8px; border-right: 1px solid var(--line); }
+    .time-unit:last-child { border-right: 0; }
+    .time-number { display: block; color: var(--rose-dark); font: 600 clamp(2rem, 5vw, 3.5rem)/1 'Playfair Display', serif; font-variant-numeric: tabular-nums; }
+    .time-label { display: block; margin-top: 10px; color: var(--muted); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; }
+    .countdown-caption { margin: 17px 0 0; color: var(--muted); font-size: .82rem; }
+
+    .memories { padding: 56px 0 98px; }
+    .memories-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 28px; }
+    .memories-head .section-heading { margin-bottom: 0; }
+    .memories-head .section-copy { max-width: 360px; margin-bottom: 5px; }
+    .gallery { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 88px; gap: 14px; }
+    .memory {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 5px solid rgba(255,255,255,.86);
+      border-radius: 17px;
+      background: #f1dfd9;
+      box-shadow: 0 10px 28px rgba(111, 58, 72, .1);
+      cursor: pointer;
+    }
+    .memory:nth-child(1) { grid-column: span 5; grid-row: span 4; }
+    .memory:nth-child(2) { grid-column: span 3; grid-row: span 3; }
+    .memory:nth-child(3) { grid-column: span 4; grid-row: span 4; }
+    .memory:nth-child(4) { grid-column: span 3; grid-row: span 3; }
+    .memory:nth-child(5) { grid-column: span 4; grid-row: span 3; }
+    .memory:nth-child(6) { grid-column: span 5; grid-row: span 3; }
+    .memory:nth-child(n+7) { grid-column: span 4; grid-row: span 3; }
+    .memory img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .memory:hover img { transform: scale(1.055); }
+    .memory::after { position: absolute; inset: auto 0 0; height: 36%; content: ''; background: linear-gradient(transparent, rgba(39, 20, 29, .3)); pointer-events: none; }
+    .memory-label { position: absolute; z-index: 1; bottom: 13px; left: 15px; color: white; font: italic 1rem 'Playfair Display', serif; text-shadow: 0 2px 6px rgba(0,0,0,.24); }
+
+    .song-section { padding: 35px 0 105px; }
+    .song-card {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      align-items: center;
+      gap: 44px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.88);
+      border-radius: 26px;
+      background: rgba(255,255,255,.62);
+      box-shadow: var(--shadow);
+    }
+    .song-note { padding: 12px 15px; }
+    .song-note h2 { margin: 12px 0; font: 600 clamp(2rem, 4vw, 3.1rem)/1.08 'Playfair Display', serif; letter-spacing: -.04em; }
+    .song-note p { color: var(--muted); line-height: 1.75; }
+    .video-frame { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: 17px; background: #2a1c24; box-shadow: 0 16px 38px rgba(52,36,45,.15); }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-fallback { margin: 12px 3px 0; color: var(--muted); font-size: .78rem; text-align: right; }
+    .video-fallback a { color: var(--rose-dark); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    .final-note { padding: 75px 20px 83px; text-align: center; border-top: 1px solid var(--line); }
+    .final-note .big-heart { display: block; margin-bottom: 14px; color: var(--rose); font-size: 1.8rem; }
+    .final-note h2 { margin: 0 0 13px; font: 600 clamp(2.2rem, 5vw, 3.8rem)/1.1 'Playfair Display', serif; }
+    .final-note p { max-width: 520px; margin: auto; color: var(--muted); line-height: 1.8; }
+    .final-note .nerd-signoff { margin-top: 20px; color: var(--rose-dark); font: italic 1.05rem 'Playfair Display', serif; }
+    footer { padding: 20px; color: #a38e95; text-align: center; font-size: .72rem; letter-spacing: .1em; }
+
+    .lightbox { position: fixed; z-index: 10; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(35, 21, 29, .86); backdrop-filter: blur(8px); }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(100%, 1000px); max-height: 84vh; border: 6px solid rgba(255,255,255,.85); border-radius: 14px; object-fit: contain; box-shadow: 0 24px 80px rgba(0,0,0,.3); }
+    .lightbox-close { position: absolute; top: 20px; right: 24px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: rgba(255,255,255,.12); color: white; font-size: 1.5rem; cursor: pointer; }
+    .confetti { position: fixed; z-index: 20; top: -20px; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(720deg); opacity: .8; } }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .topbar { padding: 19px 0; }
+      .top-note { font-size: .62rem; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 36px; padding: 50px 0 68px; }
+      .hero-content { text-align: center; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .portrait-wrap { width: min(86%, 390px); }
+      .portrait { height: min(112vw, 450px); }
+      .memories-head { display: block; }
+      .memories-head .section-copy { margin-top: 14px; }
+      .gallery { grid-auto-rows: 64px; gap: 9px; }
+      .memory { border-width: 3px; border-radius: 12px; }
+      .memory-label { left: 10px; bottom: 9px; font-size: .8rem; }
+      .song-card { grid-template-columns: 1fr; gap: 18px; padding: 17px; }
+      .song-note { padding: 7px 5px; }
+      .song-note h2 { max-width: 410px; }
+    }
+    @media (max-width: 440px) {
+      .countdown-card { padding: 22px 10px 20px; }
+      .countdown { gap: 0; }
+      .time-unit { padding: 12px 3px; }
+      .time-label { font-size: .55rem; letter-spacing: .1em; }
+      .memory:nth-child(1) { grid-column: span 7; }
+      .memory:nth-child(2) { grid-column: span 5; }
+      .memory:nth-child(3) { grid-column: span 5; }
+      .memory:nth-child(4) { grid-column: span 7; }
+      .memory:nth-child(5) { grid-column: span 6; }
+      .memory:nth-child(6) { grid-column: span 6; }
+      .memory:nth-child(n+7) { grid-column: span 6; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <div class="brand"><span class="brand-mark">✿</span> A little something for you</div>
+    <div class="top-note">December 21 · the best day</div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-content reveal">
+        <div class="eyebrow">To my favorite person</div>
+        <h1>For the girl who makes <em>everything</em> brighter.</h1>
+        <p class="hero-copy">Tomorrow is all about you. So I made you a tiny corner of the internet filled with my favorite memories, a little countdown, and a whole lot of love.</p>
+        <div class="hero-actions">
+          <a class="button" href="#countdown">See your countdown <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#memories">Our little moments <span aria-hidden="true">♡</span></a>
+        </div>
+      </div>
+      <div class="portrait-wrap reveal">
+        <img class="portrait" src="WhatsApp%20Image%202026-12-20%20at%209.10.01%20PM%20(1).jpeg" alt="A favorite photo of you" fetchpriority="high">
+        <span class="floating-heart heart-one" aria-hidden="true">♡</span>
+        <span class="floating-heart heart-two" aria-hidden="true">✦</span>
+        <div class="photo-tag">my favorite view, always</div>
+      </div>
+    </section>
+
+    <section class="countdown-section" id="countdown">
+      <div class="wrap reveal">
+        <div class="eyebrow">The big day is almost here</div>
+        <h2 class="section-heading">Hello, birthday girl ✨</h2>
+        <p class="section-copy">Counting down to the moment the world got a little more wonderful.</p>
+        <div class="countdown-card" aria-live="polite">
+          <div class="countdown" id="countdownClock" aria-label="Countdown to your birthday">
+            <div class="time-unit"><span class="time-number" id="days">00</span><span class="time-label">Days</span></div>
+            <div class="time-unit"><span class="time-number" id="hours">00</span><span class="time-label">Hours</span></div>
+            <div class="time-unit"><span class="time-number" id="minutes">00</span><span class="time-label">Minutes</span></div>
+            <div class="time-unit"><span class="time-number" id="seconds">00</span><span class="time-label">Seconds</span></div>
+          </div>
+          <p class="countdown-caption" id="countdownCaption">Until December 21, 2026 — your 20th birthday 💗</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap memories" id="memories">
+      <div class="memories-head reveal">
+        <div>
+          <div class="eyebrow">A few of my forever favorites</div>
+          <h2 class="section-heading">Little pieces of us</h2>
+        </div>
+        <p class="section-copy">Every photo holds a moment I wish I could keep in my pocket. Tap any picture to see it a little closer.</p>
+      </div>
+      <div class="gallery" id="gallery" aria-label="Photo memories"></div>
+    </section>
+
+    <section class="wrap song-section reveal" id="song">
+      <div class="song-card">
+        <div class="song-note">
+          <div class="eyebrow">Press play, think of me</div>
+          <h2>A little soundtrack for your day</h2>
+          <p>Because some songs just feel like you. Get cozy, turn it up, and let this one be part of your birthday soundtrack. ♡</p>
+        </div>
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/GDND88fqt1o?si=OfF2wT6LQzLZNSZe"
+            title="A birthday song for you — YouTube video player"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="video-fallback">Player not showing? <a href="https://www.youtube.com/watch?v=GDND88fqt1o" target="_blank" rel="noopener noreferrer">Open the video on YouTube ↗</a></p>
+      </div>
+    </section>
+
+    <section class="final-note reveal">
+      <span class="big-heart" aria-hidden="true">♡</span>
+      <h2>Happy almost-birthday, my love.</h2>
+      <p>Here’s to your 20th year being full of belly laughs, beautiful surprises, and all the love you give coming right back to you. You deserve the whole universe.</p>
+      <p class="nerd-signoff">Somewhere, you’re being loved by a nerd who only knows how to show it by making you a whole website. ♡</p>
+    </section>
+  </main>
+
+  <footer>MADE WITH ALL MY LOVE · DECEMBER 21, 2026</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photo">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
+    <img id="lightboxImage" alt="Expanded memory">
+  </div>
+
+  <script>
+    const photos = [
+      { file: 'WhatsApp%20Image%202026-12-20%20at%209.10.01%20PM%20(1).jpeg', label: 'My favorite smile' },
+      { file: 'WhatsApp%20Image%202026-12-20%20at%209.10.01%20PM%20(2).jpeg', label: 'A perfect little moment' },
+      { file: 'WhatsApp%20Image%202026-12-20%20at%209.10.01%20PM%20(3).jpeg', label: 'You, being you' },
+      { file: 'WhatsApp%20Image%202026-12-20%20at%209.10.01%20PM%20(4).jpeg', label: 'One for the memories' },
+      { file: 'WhatsApp%20Image%202026-12-20%20at%209.10.01%20PM%20(5).jpeg', label: 'My happy place' },
+      { file: 'WhatsApp%20Image%202026-12-20%20at%209.10.01%20PM%20(6).jpeg', label: 'All the little things' },
+      { file: 'WhatsApp%20Image%202026-12-20%20at%209.10.01%20PM.jpeg', label: 'A moment worth keeping' },
+      { file: 'WhatsApp%20Image%202026-12-20%20at%209.10.02%20PM%20(1).jpeg', label: 'You make life sweeter' },
+      { file: 'WhatsApp%20Image%202026-12-20%20at%209.10.02%20PM.jpeg', label: 'My person, always' },
+      { file: 'WhatsApp%20Image%202026-12-13%20at%201.22.08%20AM.jpeg', label: 'And a million more' }
+    ];
+
+    const gallery = document.getElementById('gallery');
+    photos.forEach((photo, index) => {
+      const figure = document.createElement('figure');
+      figure.className = 'memory reveal';
+      const image = document.createElement('img');
+      image.src = photo.file;
+      image.alt = photo.label;
+      image.loading = index < 3 ? 'eager' : 'lazy';
+      const caption = document.createElement('figcaption');
+      caption.className = 'memory-label';
+      caption.textContent = photo.label;
+      figure.append(image, caption);
+      figure.addEventListener('click', () => openLightbox(image.src, image.alt));
+      gallery.append(figure);
+    });
+
+    const birthday = new Date(2026, 11, 21, 0, 0, 0);
+    const pad = (value) => String(value).padStart(2, '0');
+    const updateCountdown = () => {
+      const now = new Date();
+      const remaining = birthday.getTime() - now.getTime();
+      if (remaining <= 0) {
+        document.getElementById('countdownClock').innerHTML = '<div class="eyebrow" style="grid-column:1/-1;font-size:1rem;letter-spacing:.08em">It’s your birthday! Happy 20th, beautiful! 🎂💗</div>';
+        document.getElementById('countdownCaption').textContent = 'Today is all yours — make a wish, birthday girl!';
+        if (!window.birthdayCelebrated) {
+          window.birthdayCelebrated = true;
+          celebrate();
+        }
+        return;
+      }
+      const totalSeconds = Math.floor(remaining / 1000);
+      document.getElementById('days').textContent = pad(Math.floor(totalSeconds / 86400));
+      document.getElementById('hours').textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+      document.getElementById('minutes').textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+      document.getElementById('seconds').textContent = pad(totalSeconds % 60);
+    };
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    function openLightbox(src, alt) {
+      lightboxImage.src = src;
+      lightboxImage.alt = alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lightboxClose').focus();
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLightbox(); });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+
+    function celebrate() {
+      const colors = ['#d96878', '#f3a98e', '#e6bdd3', '#f4c95d', '#fffaf6'];
+      for (let i = 0; i < 90; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.textContent = Math.random() > .5 ? '♥' : '✦';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.color = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.fontSize = `${10 + Math.random() * 14}px`;
+        piece.style.setProperty('--drift', `${Math.random() * 180 - 90}px`);
+        piece.style.animationDuration = `${3 + Math.random() * 4}s`;
+        document.body.appendChild(piece);
+        piece.addEventListener('animationend', () => piece.remove());
+      }
+    }
+  </script>
+</body>
+</html>
