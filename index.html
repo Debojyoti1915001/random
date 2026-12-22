@@ -345,6 +345,7 @@
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 560px); }
       .topbar { padding: 19px 0; }
+      .topnav { display: none; }
       .top-note { font-size: .62rem; }
       .hero { min-height: auto; grid-template-columns: 1fr; gap: 36px; padding: 50px 0 68px; }
       .hero-content { text-align: center; }
@@ -390,45 +391,55 @@
       .reveal { opacity: 1; transform: none; }
     }
 
-    .good-luck-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin: 20px 0 0;
-      padding: 12px 16px;
-      border: 1px solid rgba(217,104,120,.18);
-      border-radius: 999px;
-      background: rgba(255,255,255,.72);
-      color: var(--rose-dark);
-      font: 600 .88rem 'DM Sans', sans-serif;
-      box-shadow: 0 8px 24px rgba(111,58,72,.08);
-    }
-    .good-luck-note span { font-size: 1.15rem; }
+    .topnav { display:flex; align-items:center; gap:20px; }
+    .topnav a { text-decoration:none; color:var(--muted); font-size:.68rem; letter-spacing:.08em; }
+    .topnav a:hover { color:var(--rose-dark); }
+    .support-section { padding:20px 0 75px; }
+    .support-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
+    .support-card { min-height:150px; padding:24px; border:1px solid rgba(255,255,255,.9); border-radius:20px; background:rgba(255,255,255,.62); box-shadow:0 12px 35px rgba(111,58,72,.09); }
+    .support-card span { display:block; margin-bottom:12px; color:var(--rose); font-size:1.5rem; }
+    .support-card h3 { margin:0 0 8px; font:600 1.18rem 'Playfair Display',serif; }
+    .support-card p { margin:0; color:var(--muted); font-size:.84rem; line-height:1.7; }
   </style>
 </head>
 <body>
   <header class="wrap topbar">
     <div class="brand"><span class="brand-mark">✿</span> A little something for you</div>
-    <div class="top-note">December 21 · the best day</div>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#support">Today</a>
+      <a href="#countdown">Birthday</a>
+      <a href="#memories">Memories</a>
+      <a href="#poem">Diary</a>
+    </nav>
   </header>
 
   <main>
     <section class="wrap hero">
       <div class="hero-content reveal">
-        <div class="eyebrow">To my favorite person</div>
-        <h1>For the girl who makes <em>everything</em> brighter.</h1>
-        <p class="hero-copy">Tomorrow is all about you. So I made you a tiny corner of the internet filled with my favorite memories, a little countdown, and a whole lot of love.</p>
-        <p class="good-luck-note"><span aria-hidden="true">♡</span> Best of luck for your injection today — you are brave, strong, and loved.</p>
+        <div class="eyebrow">For today · one brave moment at a time</div>
+        <h1>You are stronger than <em>this.</em></h1>
+        <p class="hero-copy">Today is for taking it gently, breathing slowly, and remembering that this is just a moment. You do not have to be fearless — you only have to keep going, and I am cheering for you.</p>
+        <p class="good-luck-note"><span aria-hidden="true">♡</span> Best of luck for your injection today — brave, beautiful, and deeply loved.</p>
         <div class="hero-actions">
-          <a class="button" href="#countdown">See your countdown <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="#memories">Our little moments <span aria-hidden="true">♡</span></a>
+          <a class="button" href="#support">Your little pep talk <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#countdown">Birthday countdown <span aria-hidden="true">♡</span></a>
         </div>
       </div>
       <div class="portrait-wrap reveal">
-        <img class="portrait" src="WhatsApp%20Image%202026-12-20%20at%209.10.01%20PM%20(1).jpeg" alt="A favorite photo of you" fetchpriority="high">
+        <img class="portrait" src="kid.jpeg" alt="A childhood photo of you" fetchpriority="high">
         <span class="floating-heart heart-one" aria-hidden="true">♡</span>
         <span class="floating-heart heart-two" aria-hidden="true">✦</span>
-        <div class="photo-tag">my favorite view, always</div>
+        <div class="photo-tag">strong then, strong now</div>
+      </div>
+    </section>
+
+    <section class="wrap support-section reveal" id="support">
+      <div class="eyebrow">A little reminder for today</div>
+      <h2 class="section-heading">You've got this.</h2>
+      <div class="support-grid">
+        <article class="support-card"><span aria-hidden="true">☁</span><h3>Breathe slowly</h3><p>Take one small breath in, hold it softly, and breathe out the worry.</p></article>
+        <article class="support-card"><span aria-hidden="true">✦</span><h3>It will pass</h3><p>The needle and the nerves are temporary. Your courage stays with you.</p></article>
+        <article class="support-card"><span aria-hidden="true">♡</span><h3>Be proud</h3><p>Every brave step deserves to be celebrated. You are doing wonderfully.</p></article>
       </div>
     </section>
 
@@ -519,13 +530,13 @@
 
     <section class="final-note reveal">
       <span class="big-heart" aria-hidden="true">♡</span>
-      <h2>Happy almost-birthday, my love.</h2>
-      <p>Here’s to your 20th year being full of belly laughs, beautiful surprises, and all the love you give coming right back to you. You deserve the whole universe.</p>
+      <h2>Happy birthday, my love.</h2>
+      <p>Here’s to your next year being full of belly laughs, beautiful surprises, and all the love you give coming right back to you. You deserve the whole universe.</p>
       <p class="nerd-signoff">Somewhere, you’re being loved by a nerd who only knows how to show it by making you a whole website. ♡</p>
     </section>
   </main>
 
-  <footer>MADE WITH ALL MY LOVE · DECEMBER 21, 2026</footer>
+  <footer>MADE WITH ALL MY LOVE · FOR EVERY SINGLE DAY</footer>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photo">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
@@ -565,13 +576,21 @@
       gallery.append(figure);
     });
 
-    const birthday = new Date(2026, 11, 21, 0, 0, 0);
+    const now = new Date();
+    let birthdayYear = now.getFullYear();
+    let birthday = new Date(birthdayYear, 11, 21, 0, 0, 0);
+    if (birthday.getTime() <= now.getTime()) {
+      birthdayYear += 1;
+      birthday = new Date(birthdayYear, 11, 21, 0, 0, 0);
+    }
+    document.getElementById('countdownCaption').textContent = `Until December 21, ${birthdayYear} — the next beautiful birthday 💗`;
+
     const pad = (value) => String(value).padStart(2, '0');
     const updateCountdown = () => {
       const now = new Date();
       const remaining = birthday.getTime() - now.getTime();
       if (remaining <= 0) {
-        document.getElementById('countdownClock').innerHTML = '<div class="eyebrow" style="grid-column:1/-1;font-size:1rem;letter-spacing:.08em">It’s your birthday! Happy 20th, beautiful! 🎂💗</div>';
+        document.getElementById('countdownClock').innerHTML = '<div class="eyebrow" style="grid-column:1/-1;font-size:1rem;letter-spacing:.08em">It’s your birthday! Happy birthday, beautiful! 🎂💗</div>';
         document.getElementById('countdownCaption').textContent = 'Today is all yours — make a wish, birthday girl!';
         if (!window.birthdayCelebrated) {
           window.birthdayCelebrated = true;
