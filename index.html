@@ -389,6 +389,21 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+
+    .good-luck-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 20px 0 0;
+      padding: 12px 16px;
+      border: 1px solid rgba(217,104,120,.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      color: var(--rose-dark);
+      font: 600 .88rem 'DM Sans', sans-serif;
+      box-shadow: 0 8px 24px rgba(111,58,72,.08);
+    }
+    .good-luck-note span { font-size: 1.15rem; }
   </style>
 </head>
 <body>
@@ -403,6 +418,7 @@
         <div class="eyebrow">To my favorite person</div>
         <h1>For the girl who makes <em>everything</em> brighter.</h1>
         <p class="hero-copy">Tomorrow is all about you. So I made you a tiny corner of the internet filled with my favorite memories, a little countdown, and a whole lot of love.</p>
+        <p class="good-luck-note"><span aria-hidden="true">♡</span> Best of luck for your injection today — you are brave, strong, and loved.</p>
         <div class="hero-actions">
           <a class="button" href="#countdown">See your countdown <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href="#memories">Our little moments <span aria-hidden="true">♡</span></a>
