@@ -20,6 +20,13 @@
       --paper: rgba(255, 255, 255, .76);
       --line: rgba(128, 77, 89, .14);
       --shadow: 0 24px 70px rgba(111, 58, 72, .12);
+      --santa-left: -50px;
+      --santa-size: 180px;
+      --santa-duration: 8s;
+      --santa-start-rotation: -10deg;
+      --santa-mid-rotation: 5deg;
+      --santa-end-rotation: -5deg;
+      --santa-drift: 120px;
     }
 
     * { box-sizing: border-box; }
@@ -147,21 +154,19 @@
     .santa-flight {
       position: fixed;
       z-index: 8;
-      top: 14%;
-      left: -180px;
-      width: 150px;
-      height: 150px;
+      top: -180px;
+      left: var(--santa-left);
+      width: var(--santa-size);
+      height: auto;
       object-fit: contain;
       filter: drop-shadow(0 10px 16px rgba(80,48,57,.16));
       pointer-events: none;
-      animation: santaFly 18s linear infinite;
+      animation: santaFall var(--santa-duration) linear forwards;
     }
-    @keyframes santaFly {
-      0% { left: -180px; top: 14%; transform: scale(.72) rotate(-3deg); }
-      25% { top: 9%; transform: scale(.78) rotate(2deg); }
-      50% { top: 16%; transform: scale(.72) rotate(-2deg); }
-      75% { top: 10%; transform: scale(.78) rotate(3deg); }
-      100% { left: calc(100vw + 180px); top: 14%; transform: scale(.72) rotate(-2deg); }
+    @keyframes santaFall {
+      0% { transform: translate3d(0, -180px, 0) rotate(var(--santa-start-rotation)); }
+      50% { transform: translate3d(var(--santa-drift), 55vh, 0) rotate(var(--santa-mid-rotation)); }
+      100% { transform: translate3d(calc(var(--santa-drift) * -1), 115vh, 0) rotate(var(--santa-end-rotation)); }
     }
     .photo-tag {
       position: absolute;
@@ -392,7 +397,7 @@
       .portrait-wrap { width: min(86%, 390px); }
       .portrait { height: min(112vw, 450px); }
       .santa-image { width: 112px; height: 112px; right: -28px; top: 18px; }
-      .santa-flight { width: 105px; height: 105px; }
+      .santa-flight { width: var(--santa-size); height: 105px; }
       .memories-head { display: block; }
       .memories-head .section-copy { margin-top: 14px; }
       .gallery { grid-auto-rows: 64px; gap: 9px; }
@@ -441,7 +446,6 @@
   </style>
 </head>
 <body>
-  <img class="santa-flight" src="istockphoto-491633384-612x612.jpg" alt="Animated Santa Claus flying across the page">
   <header class="wrap topbar">
     <div class="brand"><span class="brand-mark">✿</span> A little something for you</div>
     <nav class="topnav" aria-label="Page sections">
@@ -465,7 +469,7 @@
       </div>
       <div class="portrait-wrap reveal">
         <img class="portrait" src="kid.jpeg" alt="A childhood photo of you" fetchpriority="high">
-        <img class="santa-image" src="istockphoto-491633384-612x612.jpg" alt="Santa Claus waving with a gift bag">
+        <img class="santa-image" src="santa-cutout.png" alt="Santa Claus flying with a sleigh and reindeer">
         <span class="floating-heart heart-one" aria-hidden="true">♡</span>
         <span class="floating-heart heart-two" aria-hidden="true">✦</span>
         <div class="photo-tag">all my Christmases</div>
@@ -738,17 +742,40 @@
         flake.textContent = Math.random() > .18 ? '❄' : '✦';
         flake.style.left = `${Math.random() * 100}vw`;
         flake.style.opacity = `${0.55 + Math.random() * 0.45}`;
-        flake.style.fontSize = `${7 + Math.random() * 13}px`;
+        flake.style.fontSize = `${10 + Math.random() * 16}px`;
         flake.style.setProperty('--snow-drift', `${Math.random() * 160 - 80}px`);
-        flake.style.animationDuration = `${7 + Math.random() * 8}s`;
+        flake.style.animationDuration = `${12 + Math.random() * 10}s`;
         document.body.appendChild(flake);
         flake.addEventListener('animationend', () => flake.remove());
       };
 
-      for (let i = 0; i < 65; i++) {
-        window.setTimeout(releaseFlake, i * 65);
+      for (let i = 0; i < 55; i++) {
+        window.setTimeout(releaseFlake, i * 120);
       }
-      window.setInterval(releaseFlake, 220);
+      window.setInterval(releaseFlake, 360);
+
+      const releaseSanta = () => {
+        const santa = document.createElement('img');
+        santa.className = 'santa-flight';
+        santa.src = 'santa-cutout.png';
+        santa.alt = '';
+        santa.setAttribute('aria-hidden', 'true');
+        const size = 150 + Math.random() * 90;
+        santa.style.setProperty('--santa-size', `${size}px`);
+        santa.style.setProperty('--santa-left', `${Math.random() * 92}vw`);
+        santa.style.setProperty('--santa-duration', `${18 + Math.random() * 12}s`);
+        santa.style.setProperty('--santa-drift', `${Math.random() * 180 - 90}px`);
+        santa.style.setProperty('--santa-start-rotation', `${-8 + Math.random() * 16}deg`);
+        santa.style.setProperty('--santa-mid-rotation', `${-4 + Math.random() * 8}deg`);
+        santa.style.setProperty('--santa-end-rotation', `${-10 + Math.random() * 20}deg`);
+        document.body.appendChild(santa);
+        santa.addEventListener('animationend', () => santa.remove());
+      };
+
+      for (let i = 0; i < 3; i++) {
+        window.setTimeout(releaseSanta, i * 4000);
+      }
+      window.setInterval(releaseSanta, 14000);
     }
 
     startSnow();
