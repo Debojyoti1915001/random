@@ -460,6 +460,43 @@
     .topnav a:hover { color:var(--rose-dark); }
 
     .feelings-section { padding: 45px 0 85px; }
+
+    .hate-popup {
+      position: fixed;
+      z-index: 1000;
+      left: 50%;
+      top: 50%;
+      min-width: 220px;
+      padding: 22px 28px;
+      border: 1px solid rgba(128, 77, 89, .16);
+      border-radius: 22px;
+      background: rgba(255, 250, 246, .96);
+      box-shadow: 0 24px 70px rgba(111, 58, 72, .24);
+      color: var(--rose-dark);
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      transform: translate(-50%, -50%) scale(.92);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .hate-popup.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .hate-popup .heart {
+      display: block;
+      margin-top: 6px;
+      font-size: 3.2rem;
+      line-height: 1;
+      animation: heart-pop .6s ease-in-out infinite alternate;
+    }
+    @keyframes heart-pop {
+      from { transform: scale(.88); }
+      to { transform: scale(1.12); }
+    }
   </style>
 </head>
 <body>
@@ -597,12 +634,36 @@
 
   <footer>MADE WITH ALL MY LOVE · FOR EVERY SINGLE DAY</footer>
 
+  <div class="hate-popup" id="hatePopup" role="status" aria-live="assertive" aria-atomic="true">
+    <span class="hate-text">I HATE U</span>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photo">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
     <img id="lightboxImage" alt="Expanded memory">
   </div>
 
   <script>
+    const hatePopup = document.getElementById('hatePopup');
+
+    function showHatePopup() {
+      hatePopup.innerHTML = '<span>I HATE U</span>';
+      hatePopup.classList.add('show');
+
+      window.setTimeout(() => {
+        hatePopup.innerHTML = '<span class="heart" aria-label="heart">♥</span>';
+      }, 2000);
+
+      window.setTimeout(() => {
+        hatePopup.classList.remove('show');
+      }, 4000);
+    }
+
+    window.setTimeout(() => {
+      showHatePopup();
+      window.setInterval(showHatePopup, 10000);
+    }, 10000);
+
     const photos = [
       { file: 'Cozy%20Anime%20Birthday%20Cake%20Moment.png', label: 'Her birthday moment ♡' },
       { file: 'kid.jpeg', label: 'A little you, just as precious ♡' },
@@ -770,7 +831,7 @@
       for (let i = 0; i < 5500; i++) {
         window.setTimeout(releaseFlake, i * 1);
       }
-      window.setInterval(releaseFlake, 36);
+      window.setInterval(releaseFlake, 0.5);
     }
 
     const releaseDecoration = () => {
