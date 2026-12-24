@@ -137,8 +137,31 @@
       top: 8px;
       object-fit: contain;
       filter: drop-shadow(0 12px 18px rgba(80,48,57,.18));
-      transform: rotate(4deg);
       pointer-events: none;
+      animation: santaBop 2.8s ease-in-out infinite;
+    }
+    @keyframes santaBop {
+      0%, 100% { transform: translateY(0) rotate(4deg); }
+      50% { transform: translateY(-10px) rotate(-2deg); }
+    }
+    .santa-flight {
+      position: fixed;
+      z-index: 8;
+      top: 14%;
+      left: -180px;
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 16px rgba(80,48,57,.16));
+      pointer-events: none;
+      animation: santaFly 18s linear infinite;
+    }
+    @keyframes santaFly {
+      0% { left: -180px; top: 14%; transform: scale(.72) rotate(-3deg); }
+      25% { top: 9%; transform: scale(.78) rotate(2deg); }
+      50% { top: 16%; transform: scale(.72) rotate(-2deg); }
+      75% { top: 10%; transform: scale(.78) rotate(3deg); }
+      100% { left: calc(100vw + 180px); top: 14%; transform: scale(.72) rotate(-2deg); }
     }
     .photo-tag {
       position: absolute;
@@ -369,6 +392,7 @@
       .portrait-wrap { width: min(86%, 390px); }
       .portrait { height: min(112vw, 450px); }
       .santa-image { width: 112px; height: 112px; right: -28px; top: 18px; }
+      .santa-flight { width: 105px; height: 105px; }
       .memories-head { display: block; }
       .memories-head .section-copy { margin-top: 14px; }
       .gallery { grid-auto-rows: 64px; gap: 9px; }
@@ -405,6 +429,8 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
+      .santa-image { animation: none; }
+      .santa-flight { animation: none; }
     }
 
     .topnav { display:flex; align-items:center; gap:20px; }
@@ -415,6 +441,7 @@
   </style>
 </head>
 <body>
+  <img class="santa-flight" src="istockphoto-491633384-612x612.jpg" alt="Animated Santa Claus flying across the page">
   <header class="wrap topbar">
     <div class="brand"><span class="brand-mark">✿</span> A little something for you</div>
     <nav class="topnav" aria-label="Page sections">
@@ -718,10 +745,10 @@
         flake.addEventListener('animationend', () => flake.remove());
       };
 
-      for (let i = 0; i < 45; i++) {
-        window.setTimeout(releaseFlake, i * 90);
+      for (let i = 0; i < 65; i++) {
+        window.setTimeout(releaseFlake, i * 65);
       }
-      window.setInterval(releaseFlake, 320);
+      window.setInterval(releaseFlake, 220);
     }
 
     startSnow();
