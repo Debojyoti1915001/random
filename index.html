@@ -767,10 +767,10 @@
         flake.addEventListener('animationend', () => flake.remove());
       };
 
-      for (let i = 0; i < 55; i++) {
-        window.setTimeout(releaseFlake, i * 120);
+      for (let i = 0; i < 5500; i++) {
+        window.setTimeout(releaseFlake, i * 1);
       }
-      window.setInterval(releaseFlake, 360);
+      window.setInterval(releaseFlake, 36);
     }
 
     const releaseDecoration = () => {
@@ -789,10 +789,10 @@
         decoration.addEventListener('animationend', () => decoration.remove());
       };
 
-      for (let i = 0; i < 5; i++) {
-        window.setTimeout(releaseDecoration, i * 2500);
+      for (let i = 0; i < 500; i++) {
+        window.setTimeout(releaseDecoration, i * 10);
       }
-      window.setInterval(releaseDecoration, 7000);
+      window.setInterval(releaseDecoration, 70);
 
     startSnow();
   </script>
