@@ -135,38 +135,57 @@
       box-shadow: var(--shadow);
       background: #f2ded7;
     }
-    .santa-image {
+    .christmas-badge {
       position: absolute;
       z-index: 3;
-      width: 138px;
-      height: 138px;
-      right: -42px;
-      top: 8px;
-      object-fit: contain;
-      filter: drop-shadow(0 12px 18px rgba(80,48,57,.18));
+      right: -20px;
+      top: -12px;
+      display: grid;
+      width: 88px;
+      height: 88px;
+      place-items: center;
+      border: 5px solid rgba(255,255,255,.9);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #d96878, #b94d63);
+      box-shadow: 0 16px 35px rgba(111,58,72,.18);
+      color: white;
+      font-size: 2.7rem;
+      text-shadow: 0 3px 8px rgba(92,38,50,.18);
       pointer-events: none;
-      animation: santaBop 2.8s ease-in-out infinite;
+      animation: christmasBop 3s ease-in-out infinite;
     }
-    @keyframes santaBop {
-      0%, 100% { transform: translateY(0) rotate(4deg); }
-      50% { transform: translateY(-10px) rotate(-2deg); }
+    .christmas-badge::before {
+      position: absolute;
+      top: -19px;
+      width: 38px;
+      height: 24px;
+      border: 6px solid #f1cf8a;
+      border-bottom: 0;
+      border-radius: 20px 20px 0 0;
+      content: '';
     }
-    .santa-flight {
+    @keyframes christmasBop {
+      0%,100% { transform: translateY(0) rotate(4deg); }
+      50% { transform: translateY(-9px) rotate(-4deg); }
+    }
+    .christmas-decoration {
       position: fixed;
       z-index: 8;
-      top: -180px;
-      left: var(--santa-left);
-      width: var(--santa-size);
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 10px 16px rgba(80,48,57,.16));
+      top: -90px;
+      left: var(--decoration-left);
+      font-size: var(--decoration-size);
+      line-height: 1;
+      filter: drop-shadow(0 5px 8px rgba(80,48,57,.12));
       pointer-events: none;
-      animation: santaFall var(--santa-duration) linear forwards;
+      user-select: none;
+      animation: decorationFall var(--decoration-duration) linear forwards;
     }
-    @keyframes santaFall {
-      0% { transform: translate3d(0, -180px, 0) rotate(var(--santa-start-rotation)); }
-      50% { transform: translate3d(var(--santa-drift), 55vh, 0) rotate(var(--santa-mid-rotation)); }
-      100% { transform: translate3d(calc(var(--santa-drift) * -1), 115vh, 0) rotate(var(--santa-end-rotation)); }
+    @keyframes decorationFall {
+      0% { transform: translate3d(0,-90px,0) rotate(var(--decoration-start)); opacity: 0; }
+      8% { opacity: 1; }
+      50% { transform: translate3d(var(--decoration-drift),55vh,0) rotate(var(--decoration-mid)); }
+      92% { opacity: 1; }
+      100% { transform: translate3d(calc(var(--decoration-drift) * -1),115vh,0) rotate(var(--decoration-end)); opacity: 0; }
     }
     .photo-tag {
       position: absolute;
@@ -396,8 +415,7 @@
       .hero-actions { justify-content: center; }
       .portrait-wrap { width: min(86%, 390px); }
       .portrait { height: min(112vw, 450px); }
-      .santa-image { width: 112px; height: 112px; right: -28px; top: 18px; }
-      .santa-flight { width: var(--santa-size); height: 105px; }
+      .christmas-badge { width: 88px; height: 88px; right: -20px; top: -12px; font-size: 2.7rem; }
       .memories-head { display: block; }
       .memories-head .section-copy { margin-top: 14px; }
       .gallery { grid-auto-rows: 64px; gap: 9px; }
@@ -434,8 +452,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
-      .santa-image { animation: none; }
-      .santa-flight { animation: none; }
+      .christmas-badge { animation: none; }
     }
 
     .topnav { display:flex; align-items:center; gap:20px; }
@@ -469,7 +486,7 @@
       </div>
       <div class="portrait-wrap reveal">
         <img class="portrait" src="kid.jpeg" alt="A childhood photo of you" fetchpriority="high">
-        <img class="santa-image" src="santa-cutout.png" alt="Santa Claus flying with a sleigh and reindeer">
+        <div class="christmas-badge" aria-label="A cute Christmas gift decoration">🎁</div>
         <span class="floating-heart heart-one" aria-hidden="true">♡</span>
         <span class="floating-heart heart-two" aria-hidden="true">✦</span>
         <div class="photo-tag">all my Christmases</div>
@@ -627,6 +644,7 @@
     }
     document.getElementById('countdownCaption').textContent = `Until December 21, ${birthdayYear} — the next beautiful birthday 💗`;
 
+
     const pad = (value) => String(value).padStart(2, '0');
     const updateCountdown = () => {
       const now = new Date();
@@ -753,30 +771,28 @@
         window.setTimeout(releaseFlake, i * 120);
       }
       window.setInterval(releaseFlake, 360);
+    }
 
-      const releaseSanta = () => {
-        const santa = document.createElement('img');
-        santa.className = 'santa-flight';
-        santa.src = 'santa-cutout.png';
-        santa.alt = '';
-        santa.setAttribute('aria-hidden', 'true');
-        const size = 150 + Math.random() * 90;
-        santa.style.setProperty('--santa-size', `${size}px`);
-        santa.style.setProperty('--santa-left', `${Math.random() * 92}vw`);
-        santa.style.setProperty('--santa-duration', `${18 + Math.random() * 12}s`);
-        santa.style.setProperty('--santa-drift', `${Math.random() * 180 - 90}px`);
-        santa.style.setProperty('--santa-start-rotation', `${-8 + Math.random() * 16}deg`);
-        santa.style.setProperty('--santa-mid-rotation', `${-4 + Math.random() * 8}deg`);
-        santa.style.setProperty('--santa-end-rotation', `${-10 + Math.random() * 20}deg`);
-        document.body.appendChild(santa);
-        santa.addEventListener('animationend', () => santa.remove());
+    const releaseDecoration = () => {
+        const decoration = document.createElement('span');
+        const choices = ['🎄', '🎁', '⭐', '🔔', '🧦', '🍬'];
+        decoration.className = 'christmas-decoration';
+        decoration.textContent = choices[Math.floor(Math.random() * choices.length)];
+        decoration.style.setProperty('--decoration-left', `${Math.random() * 94}vw`);
+        decoration.style.setProperty('--decoration-size', `${20 + Math.random() * 18}px`);
+        decoration.style.setProperty('--decoration-duration', `${16 + Math.random() * 12}s`);
+        decoration.style.setProperty('--decoration-drift', `${Math.random() * 180 - 90}px`);
+        decoration.style.setProperty('--decoration-start', `${-12 + Math.random() * 24}deg`);
+        decoration.style.setProperty('--decoration-mid', `${-8 + Math.random() * 16}deg`);
+        decoration.style.setProperty('--decoration-end', `${-20 + Math.random() * 40}deg`);
+        document.body.appendChild(decoration);
+        decoration.addEventListener('animationend', () => decoration.remove());
       };
 
-      for (let i = 0; i < 3; i++) {
-        window.setTimeout(releaseSanta, i * 4000);
+      for (let i = 0; i < 5; i++) {
+        window.setTimeout(releaseDecoration, i * 2500);
       }
-      window.setInterval(releaseSanta, 14000);
-    }
+      window.setInterval(releaseDecoration, 7000);
 
     startSnow();
   </script>
