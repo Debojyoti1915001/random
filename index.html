@@ -128,6 +128,18 @@
       box-shadow: var(--shadow);
       background: #f2ded7;
     }
+    .santa-image {
+      position: absolute;
+      z-index: 3;
+      width: 138px;
+      height: 138px;
+      right: -42px;
+      top: 8px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(80,48,57,.18));
+      transform: rotate(4deg);
+      pointer-events: none;
+    }
     .photo-tag {
       position: absolute;
       right: -14px;
@@ -136,7 +148,7 @@
       border: 1px solid rgba(255,255,255,.7);
       border-radius: 14px;
       background: rgba(255,250,246,.9);
-      box-shadow: 0 10px 28px rgba(80, 48, 57, .12);
+      box-shadow: 0 10px 28px rgba(80,48,57,.12);
       font: italic 1rem 'Playfair Display', serif;
       transform: rotate(-4deg);
     }
@@ -341,6 +353,9 @@
     .poem-petal { position: absolute; z-index: 3; top: -25px; color: #df8795; pointer-events: none; animation: petalFall var(--petal-duration) linear forwards; }
     @keyframes diaryHeartbeat { 0%,100% { transform: scale(1) rotate(-8deg); } 12% { transform: scale(1.18) rotate(-8deg); } 24% { transform: scale(1) rotate(-8deg); } }
     @keyframes petalFall { to { transform: translate3d(var(--petal-drift), 760px, 0) rotate(540deg); opacity: .15; } }
+    @keyframes snowFall {
+      to { transform: translate3d(var(--snow-drift), 110vh, 0) rotate(360deg); }
+    }
 
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 560px); }
@@ -353,6 +368,7 @@
       .hero-actions { justify-content: center; }
       .portrait-wrap { width: min(86%, 390px); }
       .portrait { height: min(112vw, 450px); }
+      .santa-image { width: 112px; height: 112px; right: -28px; top: 18px; }
       .memories-head { display: block; }
       .memories-head .section-copy { margin-top: 14px; }
       .gallery { grid-auto-rows: 64px; gap: 9px; }
@@ -422,6 +438,7 @@
       </div>
       <div class="portrait-wrap reveal">
         <img class="portrait" src="kid.jpeg" alt="A childhood photo of you" fetchpriority="high">
+        <img class="santa-image" src="istockphoto-491633384-612x612.jpg" alt="Santa Claus waving with a gift bag">
         <span class="floating-heart heart-one" aria-hidden="true">♡</span>
         <span class="floating-heart heart-two" aria-hidden="true">✦</span>
         <div class="photo-tag">all my Christmases</div>
@@ -684,6 +701,30 @@
         piece.addEventListener('animationend', () => piece.remove());
       }
     }
+
+    function startSnow() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const releaseFlake = () => {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = Math.random() > .18 ? '❄' : '✦';
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.opacity = `${0.55 + Math.random() * 0.45}`;
+        flake.style.fontSize = `${7 + Math.random() * 13}px`;
+        flake.style.setProperty('--snow-drift', `${Math.random() * 160 - 80}px`);
+        flake.style.animationDuration = `${7 + Math.random() * 8}s`;
+        document.body.appendChild(flake);
+        flake.addEventListener('animationend', () => flake.remove());
+      };
+
+      for (let i = 0; i < 45; i++) {
+        window.setTimeout(releaseFlake, i * 90);
+      }
+      window.setInterval(releaseFlake, 320);
+    }
+
+    startSnow();
   </script>
 </body>
 </html>
