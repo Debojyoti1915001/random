@@ -168,25 +168,6 @@
       0%,100% { transform: translateY(0) rotate(4deg); }
       50% { transform: translateY(-9px) rotate(-4deg); }
     }
-    .christmas-decoration {
-      position: fixed;
-      z-index: 8;
-      top: -90px;
-      left: var(--decoration-left);
-      font-size: var(--decoration-size);
-      line-height: 1;
-      filter: drop-shadow(0 5px 8px rgba(80,48,57,.12));
-      pointer-events: none;
-      user-select: none;
-      animation: decorationFall var(--decoration-duration) linear forwards;
-    }
-    @keyframes decorationFall {
-      0% { transform: translate3d(0,-90px,0) rotate(var(--decoration-start)); opacity: 0; }
-      8% { opacity: 1; }
-      50% { transform: translate3d(var(--decoration-drift),55vh,0) rotate(var(--decoration-mid)); }
-      92% { opacity: 1; }
-      100% { transform: translate3d(calc(var(--decoration-drift) * -1),115vh,0) rotate(var(--decoration-end)); opacity: 0; }
-    }
     .photo-tag {
       position: absolute;
       right: -14px;
@@ -846,26 +827,6 @@
       }
     }
 
-    const releaseDecoration = () => {
-        const decoration = document.createElement('span');
-        const choices = ['🎄', '🎁', '⭐', '🔔', '🧦', '🍬'];
-        decoration.className = 'christmas-decoration';
-        decoration.textContent = choices[Math.floor(Math.random() * choices.length)];
-        decoration.style.setProperty('--decoration-left', `${Math.random() * 94}vw`);
-        decoration.style.setProperty('--decoration-size', `${20 + Math.random() * 18}px`);
-        decoration.style.setProperty('--decoration-duration', `${16 + Math.random() * 12}s`);
-        decoration.style.setProperty('--decoration-drift', `${Math.random() * 180 - 90}px`);
-        decoration.style.setProperty('--decoration-start', `${-12 + Math.random() * 24}deg`);
-        decoration.style.setProperty('--decoration-mid', `${-8 + Math.random() * 16}deg`);
-        decoration.style.setProperty('--decoration-end', `${-20 + Math.random() * 40}deg`);
-        document.body.appendChild(decoration);
-        decoration.addEventListener('animationend', () => decoration.remove());
-      };
-
-      for (let i = 0; i < 500; i++) {
-        window.setTimeout(releaseDecoration, i * 10);
-      }
-      window.setInterval(releaseDecoration, 70);
   </script>
 </body>
 </html>
