@@ -401,10 +401,6 @@
     .poem-petal { position: absolute; z-index: 3; top: -25px; color: #df8795; pointer-events: none; animation: petalFall var(--petal-duration) linear forwards; }
     @keyframes diaryHeartbeat { 0%,100% { transform: scale(1) rotate(-8deg); } 12% { transform: scale(1.18) rotate(-8deg); } 24% { transform: scale(1) rotate(-8deg); } }
     @keyframes petalFall { to { transform: translate3d(var(--petal-drift), 760px, 0) rotate(540deg); opacity: .15; } }
-    @keyframes snowFall {
-      to { transform: translate3d(var(--snow-drift), 110vh, 0) rotate(360deg); }
-    }
-
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 560px); }
       .topbar { padding: 19px 0; }
@@ -850,28 +846,6 @@
       }
     }
 
-    function startSnow() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      const releaseFlake = () => {
-        const flake = document.createElement('span');
-        flake.className = 'snowflake';
-        flake.textContent = Math.random() > .18 ? '❄' : '✦';
-        flake.style.left = `${Math.random() * 100}vw`;
-        flake.style.opacity = `${0.55 + Math.random() * 0.45}`;
-        flake.style.fontSize = `${10 + Math.random() * 16}px`;
-        flake.style.setProperty('--snow-drift', `${Math.random() * 160 - 80}px`);
-        flake.style.animationDuration = `${12 + Math.random() * 10}s`;
-        document.body.appendChild(flake);
-        flake.addEventListener('animationend', () => flake.remove());
-      };
-
-      for (let i = 0; i < 5500; i++) {
-        window.setTimeout(releaseFlake, i * 1);
-      }
-      window.setInterval(releaseFlake, 0.5);
-    }
-
     const releaseDecoration = () => {
         const decoration = document.createElement('span');
         const choices = ['🎄', '🎁', '⭐', '🔔', '🧦', '🍬'];
@@ -892,8 +866,6 @@
         window.setTimeout(releaseDecoration, i * 10);
       }
       window.setInterval(releaseDecoration, 70);
-
-    startSnow();
   </script>
 </body>
 </html>
